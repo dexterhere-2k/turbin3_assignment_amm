@@ -1,0 +1,20 @@
+[toolchain]
+package_manager = "yarn"
+anchor_version = "0.32.1"
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.localnet]
+amm = "G1BHLxN1SFGiLkTpntTovgVFks22Wgd2How1PPbeSJ2r"
+
+[registry]
+url = "https://api.apr.dev"
+
+[provider]
+cluster = "localnet"
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+test = "cargo test --test amm_litesvm --manifest-path programs/amm/Cargo.toml"

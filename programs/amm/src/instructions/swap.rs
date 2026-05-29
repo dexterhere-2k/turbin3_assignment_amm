@@ -38,9 +38,10 @@ pub fn swap(
 
     require!(amount_out >= min_out, AmmError::SlippageExceeded);
 
+    let seed_bytes = ctx.accounts.config.seed.to_le_bytes();
     let seeds = &[
         b"config",
-        ctx.accounts.config.seed.to_le_bytes().as_ref(),
+        seed_bytes.as_ref(),
         &[ctx.accounts.config.bump],
     ];
     let signer_seeds = &[&seeds[..]];
@@ -109,38 +110,38 @@ pub struct Swap<'info> {
         seeds = [b"config", config.seed.to_le_bytes().as_ref()],
         bump = config.bump,
     )]
-    pub config: Account<'info, AmmConfig>,
+    pub config: Box<Account<'info, AmmConfig>>,
 
-    pub mint_x: Account<'info, Mint>,
-    pub mint_y: Account<'info, Mint>,
+    pub mint_x: Box<Account<'info, Mint>>,
+    pub mint_y: Box<Account<'info, Mint>>,
 
     #[account(
         mut,
         associated_token::mint = mint_x,
         associated_token::authority = config,
     )]
-    pub vault_x: Account<'info, TokenAccount>,
+    pub vault_x: Box<Account<'info, TokenAccount>>,
 
     #[account(
         mut,
         associated_token::mint = mint_y,
         associated_token::authority = config,
     )]
-    pub vault_y: Account<'info, TokenAccount>,
+    pub vault_y: Box<Account<'info, TokenAccount>>,
 
     #[account(
         mut,
         associated_token::mint = mint_x,
         associated_token::authority = user,
     )]
-    pub user_x: Account<'info, TokenAccount>,
+    pub user_x: Box<Account<'info, TokenAccount>>,
 
     #[account(
         mut,
         associated_token::mint = mint_y,
         associated_token::authority = user,
     )]
-    pub user_y: Account<'info, TokenAccount>,
+    pub user_y: Box<Account<'info, TokenAccount>>,
 
     pub token_program: Program<'info, Token>,
     pub associated_token_program: Program<'info, AssociatedToken>,
